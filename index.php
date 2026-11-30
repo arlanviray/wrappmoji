@@ -1,6 +1,7 @@
 <?php
     
-    $siteURL = (isset($_SERVER['HTTPS']) ? 'https' : 'http') .'://'. $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']) .'/';
+    // SCRIPT_NAME, unlike PHP_SELF, can't carry extra path text from the visitor's URL
+    $siteURL = (isset($_SERVER['HTTPS']) ? 'https' : 'http') .'://'. $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') .'/';
     $siteTitle = 'WrappMoji';
     $siteDescription = 'Personalise your presents with the awesome '. $siteTitle .' Wrapping Paper.';
     $sharingDescription = 'Check out my personalised '. $siteTitle .' Wrapping Paper design. Create yours now.';
@@ -21,8 +22,8 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $siteTitle; ?></title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/latest/TweenMax.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.0/TweenMax.min.js"></script>
     <script type="text/javascript" src="js/modernizr.js"></script>
     <script type="text/javascript" src="js/detectizr.min.js"></script>
     <script type="text/javascript" src="js/base64.js"></script>
@@ -38,7 +39,7 @@
     <?php else: ?>
         <meta property="og:description" content="<?= $siteDescription; ?>" />
     <?php endif; ?>
-    <meta property="og:image" content="<?= $siteURL; ?>images/share_facebook_image.jpg" />
+    <meta property="og:image" content="<?= htmlspecialchars($siteURL, ENT_QUOTES); ?>images/share_facebook_image.jpg" />
     <meta name="twitter:card" content="website" />
     <meta name="twitter:title" content="<?= $siteTitle; ?>" />
     <link rel="icon" href="images/favicon/Splash_Bauble_Favicon_32x32.png" sizes="32x32" />
@@ -46,9 +47,9 @@
     <link rel="apple-touch-icon-precomposed" href="images/favicon/Splash_Bauble_Favicon_180x180.png" />
     <meta name="msapplication-TileImage" content="images/favicon/Splash_Bauble_Favicon_270x270.png" />
     <script type="text/javascript">
-        var _siteURL = '<?= $siteURL; ?>';
-        var _siteTitle = '<?= $siteTitle; ?>';
-        var _sharingDescription = '<?= $sharingDescription; ?>';
+        var _siteURL = <?= json_encode($siteURL, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES); ?>;
+        var _siteTitle = <?= json_encode($siteTitle, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+        var _sharingDescription = <?= json_encode($sharingDescription, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     </script>
 </head>
 <body>
